@@ -4,7 +4,7 @@ class MatchesController < ApplicationController
 
   def index
     @user = User.find(params[:user_id])
-    riot_id = @user.summonerName
+    riot_id = @user.riot_id.presence || @user.summonerName
     parsed_riot_id = RiotIdParser.parse(riot_id)
     Rails.logger.info("MatchesController#index riot_id=#{riot_id} user_id=#{@user.id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)

@@ -1,3 +1,3 @@
 class UserSerializer < ActiveModel::Serializer
-  attributes :id, :summonerName, :accountId, :profileIconId, :summonerLevel, :email, :summonerId
+  attributes :id, :summonerName, :riot_id, :puuid, :profileIconId, :summonerLevel, :email
 end

@@ -11,16 +11,17 @@ class UsersController < ApplicationController
 
     riot_id = params[:summonerName]
     parsed_riot_id = RiotIdParser.parse(riot_id)
+    canonical_riot_id = "#{parsed_riot_id.game_name}##{parsed_riot_id.tag_line}"
     Rails.logger.info("UsersController#sign_up riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
     @user = User.find_or_create_by(
-      summonerName: riot_id,
-      accountId: summoner_info["accountId"],
+      summonerName: canonical_riot_id,
+      riot_id: canonical_riot_id,
       profileIconId: summoner_info["profileIconId"],
       summonerLevel: summoner_info["summonerLevel"],
       email: user_params["email"],
-      summonerId: summoner_info["id"]
+      puuid: account_info["puuid"]
     )
 
     render json: @user
@@ -31,11 +32,12 @@ class UsersController < ApplicationController
 
     riot_id = params[:summonerName]
     parsed_riot_id = RiotIdParser.parse(riot_id)
+    canonical_riot_id = "#{parsed_riot_id.game_name}##{parsed_riot_id.tag_line}"
     Rails.logger.info("UsersController#sign_in riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
-    @user = User.find_by(summonerName: riot_id, email: params[:email])
-    Rails.logger.info("UsersController#sign_in summoner_id=#{summoner_info['id']}")
+    @user = User.find_by(riot_id: canonical_riot_id, email: params[:email])
+    Rails.logger.info("UsersController#sign_in summoner_id=#{summoner_info['id']} puuid=#{account_info['puuid']}")
 
     render json: @user
 
@@ -44,16 +46,19 @@ class UsersController < ApplicationController
   def fetch_user
 
     riot_id = params[:summonerName]
+    # the parser adds a default tag line if one is not provided
     parsed_riot_id = RiotIdParser.parse(riot_id)
+    # the final canonical riot id is the game name and tag line combined
+    canonical_riot_id = "#{parsed_riot_id.game_name}##{parsed_riot_id.tag_line}"
     Rails.logger.info("UsersController#fetch_user riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
     @user = User.find_or_create_by(
-      summonerName: riot_id,
-      accountId: summoner_info["accountId"],
+      summonerName: canonical_riot_id,
+      riot_id: canonical_riot_id,
       profileIconId: summoner_info["profileIconId"],
       summonerLevel: summoner_info["summonerLevel"],
-      summonerId: summoner_info["id"]
+      puuid: account_info["puuid"]
     )
 
     render json: @user
@@ -62,8 +67,9 @@ class UsersController < ApplicationController
 
   def fetch_rank
     user = User.find(params[:id])
-    Rails.logger.info("UsersController#fetch_rank summoner_id=#{user['summonerId']}")
-    summonerInfo = riot_client.fetch_rank_by_summoner_id(user["summonerId"])
+    Rails.logger.info("UsersController#fetch_rank user_id=#{user.id} puuid=#{user.puuid}")
+    summoner_info = riot_client.fetch_summoner_by_puuid(user.puuid)
+    summonerInfo = riot_client.fetch_rank_by_summoner_id(summoner_info["id"])
 
     render json: summonerInfo
 
