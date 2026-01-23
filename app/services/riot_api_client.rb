@@ -9,7 +9,7 @@ class RiotApiClient
 
   RequestError = Class.new(StandardError)
 
-  def initialize(api_key: ENV["RIOT_API_KEY"] || "RGAPI-00e7bd91-9e43-429a-b148-b8f632e34339")
+  def initialize(api_key: ENV["RIOT_API_KEY"])
     @api_key = api_key
   end
 
