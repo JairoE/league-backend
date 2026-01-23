@@ -15,13 +15,11 @@ class UsersController < ApplicationController
     Rails.logger.info("UsersController#sign_up riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
-    @user = User.find_or_create_by(
-      summonerName: canonical_riot_id,
+    @user = UserRiotUpsertService.new.upsert!(
       riot_id: canonical_riot_id,
-      profileIconId: summoner_info["profileIconId"],
-      summonerLevel: summoner_info["summonerLevel"],
-      email: user_params["email"],
-      puuid: account_info["puuid"]
+      puuid: account_info["puuid"],
+      summoner_info: summoner_info,
+      email: user_params["email"]
     )
 
     render json: @user
@@ -36,7 +34,18 @@ class UsersController < ApplicationController
     Rails.logger.info("UsersController#sign_in riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
-    @user = User.find_by(riot_id: canonical_riot_id, email: params[:email])
+    existing_user = User.find_by(riot_id: canonical_riot_id, email: params[:email])
+    @user = if existing_user
+      UserRiotUpsertService.new.upsert!(
+        riot_id: canonical_riot_id,
+        puuid: account_info["puuid"],
+        summoner_info: summoner_info,
+        email: existing_user.email
+      )
+    else
+      Rails.logger.info("UsersController#sign_in user_not_found riot_id=#{canonical_riot_id} email=#{params[:email]}")
+      nil
+    end
     Rails.logger.info("UsersController#sign_in summoner_id=#{summoner_info['id']} puuid=#{account_info['puuid']}")
 
     render json: @user
@@ -53,12 +62,10 @@ class UsersController < ApplicationController
     Rails.logger.info("UsersController#fetch_user riot_id=#{riot_id}")
     account_info = riot_client.fetch_account_by_riot_id(parsed_riot_id.game_name, parsed_riot_id.tag_line)
     summoner_info = riot_client.fetch_summoner_by_puuid(account_info["puuid"])
-    @user = User.find_or_create_by(
-      summonerName: canonical_riot_id,
+    @user = UserRiotUpsertService.new.upsert!(
       riot_id: canonical_riot_id,
-      profileIconId: summoner_info["profileIconId"],
-      summonerLevel: summoner_info["summonerLevel"],
-      puuid: account_info["puuid"]
+      puuid: account_info["puuid"],
+      summoner_info: summoner_info
     )
 
     render json: @user

@@ -2,7 +2,6 @@ class ChampionsController < ApplicationController
 
 
   URL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/data/en_US/champion.json"
-  API_KEY = "RGAPI-00e7bd91-9e43-429a-b148-b8f632e34339"
   IMAGEURL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/img/champion/"
   def index
     @champs = Champion.all
