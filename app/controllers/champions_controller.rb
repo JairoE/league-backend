@@ -1,14 +1,15 @@
 class ChampionsController < ApplicationController
 
 
-  URL = "https://na1.api.riotgames.com/lol/static-data/v3/champions?locale=en_US&dataById=false&api_key="
-  API_KEY = "RGAPI-a1a853f0-9ed7-458a-8b2c-22426860fe0b"
-  IMAGEURL = "https://ddragon.leagueoflegends.com/cdn/8.7.1/img/champion/"
+  URL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/data/en_US/champion.json"
+  API_KEY = "RGAPI-00e7bd91-9e43-429a-b148-b8f632e34339"
+  IMAGEURL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/img/champion/"
   def index
     @champs = Champion.all
 
     if(@champs.size == 0)
-      url = URL + API_KEY
+      url = URL
+      Rails.logger.info("ChampionsController#index champions_url=#{url}")
       champs = JSON.parse(RestClient.get(url))["data"]
       champs.each do |champ|
         champ = champ[1]

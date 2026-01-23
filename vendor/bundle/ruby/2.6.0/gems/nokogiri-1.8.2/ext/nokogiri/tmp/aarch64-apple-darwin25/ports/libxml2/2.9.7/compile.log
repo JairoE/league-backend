@@ -1,0 +1,533 @@
+/Library/Developer/CommandLineTools/usr/bin/make  all-recursive
+Making all in include
+Making all in libxml
+make[3]: Nothing to be done for `all'.
+make[3]: Nothing to be done for `all-am'.
+Making all in .
+  CC       SAX.lo
+  CC       entities.lo
+entities.c:952:31: warning: cast from 'xmlEntityPtr (*)(xmlEntityPtr)' (aka 'struct _xmlEntity *(*)(struct _xmlEntity *)') to 'xmlHashCopier' (aka 'void *(*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  952 |     return(xmlHashCopy(table, (xmlHashCopier) xmlCopyEntity));
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+entities.c:1106:24: warning: cast from 'void (*)(xmlEntityPtr, xmlBufferPtr)' (aka 'void (*)(struct _xmlEntity *, struct _xmlBuffer *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1106 |     xmlHashScan(table, (xmlHashScanner)xmlDumpEntityDeclScan, buf);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+  CC       encoding.lo
+encoding.c:497:26: warning: cast from 'const unsigned char *' to 'unsigned short *' increases required alignment from 1 to 2 [-Wcast-align]
+  497 |     unsigned short* in = (unsigned short*) inb;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+encoding.c:579:27: warning: cast from 'unsigned char *' to 'unsigned short *' increases required alignment from 1 to 2 [-Wcast-align]
+  579 |     unsigned short* out = (unsigned short*) outb;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~
+encoding.c:735:26: warning: cast from 'const unsigned char *' to 'unsigned short *' increases required alignment from 1 to 2 [-Wcast-align]
+  735 |     unsigned short* in = (unsigned short*) inb;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+encoding.c:821:27: warning: cast from 'unsigned char *' to 'unsigned short *' increases required alignment from 1 to 2 [-Wcast-align]
+  821 |     unsigned short* out = (unsigned short*) outb;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~
+encoding.c:2392:12: warning: variable 'writtentot' set but not used [-Wunused-but-set-variable]
+ 2392 |     size_t writtentot = 0;
+      |            ^
+encoding.c:2567:9: warning: variable 'writtentot' set but not used [-Wunused-but-set-variable]
+ 2567 |     int writtentot = 0;
+      |         ^
+encoding.c:2569:9: warning: variable 'output' set but not used [-Wunused-but-set-variable]
+ 2569 |     int output = 0;
+      |         ^
+7 warnings generated.
+  CC       error.lo
+error.c:634:26: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlGenericErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  634 |     else if ((channel == (xmlGenericErrorFunc) fprintf) ||
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       parserInternals.lo
+parserInternals.c:1798:40: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1798 |         xmlHashFree(ctxt->attsDefault, (xmlHashDeallocator) xmlFree);
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       parser.lo
+parser.c:2089:68: warning: cast from 'int (*)(void)' to 'xmlInputReadCallback' (aka 'int (*)(void *, char *, int)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2089 |          ((ctxt->input->buf) && (ctxt->input->buf->readcallback != (xmlInputReadCallback) xmlNop)) &&
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+parser.c:14878:40: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 14878 |         xmlHashFree(ctxt->attsDefault, (xmlHashDeallocator) xmlFree);
+       |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+  CC       tree.lo
+  CC       hash.lo
+hash.c:916:9: warning: cast from 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') to 'xmlHashScannerFull' (aka 'void (*)(void *, void *, const unsigned char *, const unsigned char *, const unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  916 |                       (xmlHashScannerFull) f, data);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       list.lo
+  CC       xmlIO.lo
+xmlIO.c:2935:22: warning: cast from 'int (*)(void)' to 'xmlInputReadCallback' (aka 'int (*)(void *, char *, int)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2935 |         ret->readcallback = (xmlInputReadCallback) xmlNop;
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       xmlmemory.lo
+  CC       uri.lo
+  CC       valid.lo
+valid.c:1608:24: warning: cast from 'void (*)(xmlElementPtr)' (aka 'void (*)(struct _xmlElement *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1608 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeElement);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:1657:31: warning: cast from 'xmlElementPtr (*)(xmlElementPtr)' (aka 'struct _xmlElement *(*)(struct _xmlElement *)') to 'xmlHashCopier' (aka 'void *(*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1657 |                                             (xmlHashCopier) xmlCopyElement));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:1746:24: warning: cast from 'void (*)(xmlElementPtr, xmlBufferPtr)' (aka 'void (*)(struct _xmlElement *, struct _xmlBuffer *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1746 |     xmlHashScan(table, (xmlHashScanner) xmlDumpElementDeclScan, buf);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2154:24: warning: cast from 'void (*)(xmlAttributePtr)' (aka 'void (*)(struct _xmlAttribute *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2154 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeAttribute);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2202:9: warning: cast from 'xmlAttributePtr (*)(xmlAttributePtr)' (aka 'struct _xmlAttribute *(*)(struct _xmlAttribute *)') to 'xmlHashCopier' (aka 'void *(*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2202 |                                     (xmlHashCopier) xmlCopyAttribute));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2312:24: warning: cast from 'void (*)(xmlAttributePtr, xmlBufferPtr)' (aka 'void (*)(struct _xmlAttribute *, struct _xmlBuffer *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2312 |     xmlHashScan(table, (xmlHashScanner) xmlDumpAttributeDeclScan, buf);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2426:24: warning: cast from 'void (*)(xmlNotationPtr)' (aka 'void (*)(struct _xmlNotation *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2426 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeNotation);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2473:9: warning: cast from 'xmlNotationPtr (*)(xmlNotationPtr)' (aka 'struct _xmlNotation *(*)(struct _xmlNotation *)') to 'xmlHashCopier' (aka 'void *(*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2473 |                                     (xmlHashCopier) xmlCopyNotation));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2528:24: warning: cast from 'void (*)(xmlNotationPtr, xmlBufferPtr)' (aka 'void (*)(struct _xmlNotation *, struct _xmlBuffer *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2528 |     xmlHashScan(table, (xmlHashScanner) xmlDumpNotationDeclScan, buf);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2664:24: warning: cast from 'void (*)(xmlIDPtr)' (aka 'void (*)(struct _xmlID *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2664 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeID);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:2764:35: warning: cast from 'void (*)(xmlIDPtr)' (aka 'void (*)(struct _xmlID *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2764 |     xmlHashRemoveEntry(table, ID, (xmlHashDeallocator) xmlFreeID);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:3005:24: warning: cast from 'void (*)(xmlListPtr)' (aka 'void (*)(struct _xmlList *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3005 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeRefList);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+valid.c:3102:45: warning: cast from 'void (*)(xmlListPtr)' (aka 'void (*)(struct _xmlList *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3102 |         xmlHashUpdateEntry(table, ID, NULL, (xmlHashDeallocator)
+      |                                             ^~~~~~~~~~~~~~~~~~~~
+ 3103 |         xmlFreeRefList);
+      |         ~~~~~~~~~~~~~~
+13 warnings generated.
+  CC       xlink.lo
+  CC       HTMLparser.lo
+HTMLparser.c:6677:40: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 6677 |         xmlHashFree(ctxt->attsDefault, (xmlHashDeallocator) xmlFree);
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       HTMLtree.lo
+  CC       debugXML.lo
+debugXML.c:1292:28: warning: cast from 'void (*)(xmlEntityPtr, xmlDebugCtxtPtr)' (aka 'void (*)(struct _xmlEntity *, struct _xmlDebugCtxt *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1292 |         xmlHashScan(table, (xmlHashScanner) xmlCtxtDumpEntityCallback,
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:1302:28: warning: cast from 'void (*)(xmlEntityPtr, xmlDebugCtxtPtr)' (aka 'void (*)(struct _xmlEntity *, struct _xmlDebugCtxt *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1302 |         xmlHashScan(table, (xmlHashScanner) xmlCtxtDumpEntityCallback,
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2366:6: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2366 |             (xmlRelaxNGValidityErrorFunc) fprintf,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2367:6: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2367 |             (xmlRelaxNGValidityWarningFunc) fprintf,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2378:6: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2378 |             (xmlRelaxNGValidityErrorFunc) fprintf,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2379:6: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2379 |             (xmlRelaxNGValidityWarningFunc) fprintf,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2650:19: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2650 |     vctxt.error = (xmlValidityErrorFunc) fprintf;
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+debugXML.c:2651:21: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2651 |     vctxt.warning = (xmlValidityWarningFunc) fprintf;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 warnings generated.
+  CC       xpath.lo
+xpath.c:4585:23: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 4585 |     xmlHashFree(hash, (xmlHashDeallocator) xmlFree);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:4897:73: warning: passing 'xmlXPathFunction' (aka 'void (*)(struct _xmlXPathParserContext *, int)') to parameter of type 'void *' converts between void pointer and function pointer [-Wpedantic]
+ 4897 |     return(xmlHashAddEntry2(ctxt->funcHash, name, ns_uri, XML_CAST_FPTR(f)));
+      |                                                                         ^
+./include/libxml/hash.h:56:29: note: expanded from macro 'XML_CAST_FPTR'
+   56 | #define XML_CAST_FPTR(fptr) fptr
+      |                             ^~~~
+./include/libxml/hash.h:131:34: note: passing argument to parameter 'userdata' here
+  131 |                                          void *userdata);
+      |                                                ^
+xpath.c:4978:24: warning: assigning to 'xmlXPathFunction' (aka 'void (*)(struct _xmlXPathParserContext *, int)') from 'void *' converts between void pointer and function pointer [-Wpedantic]
+ 4978 |     XML_CAST_FPTR(ret) = xmlHashLookup2(ctxt->funcHash, name, ns_uri);
+      |                        ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5047:29: warning: cast from 'void (*)(xmlXPathObjectPtr)' (aka 'void (*)(struct _xmlXPathObject *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5047 |                                    (xmlHashDeallocator)xmlXPathFreeObject));
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5050:11: warning: cast from 'void (*)(xmlXPathObjectPtr)' (aka 'void (*)(struct _xmlXPathObject *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5050 |                                (xmlHashDeallocator)xmlXPathFreeObject));
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5140:32: warning: cast from 'void (*)(xmlXPathObjectPtr)' (aka 'void (*)(struct _xmlXPathObject *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5140 |     xmlHashFree(ctxt->varHash, (xmlHashDeallocator)xmlXPathFreeObject);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5171:28: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5171 |                                   (xmlHashDeallocator)xmlFree));
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5173:10: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5173 |                               (xmlHashDeallocator)xmlFree));
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:5222:31: warning: cast from 'xmlFreeFunc' (aka 'void (*)(void *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 5222 |     xmlHashFree(ctxt->nsHash, (xmlHashDeallocator)xmlFree);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+xpath.c:10593:9: warning: variable 'len' set but not used [-Wunused-but-set-variable]
+ 10593 |     int len = 0, l;
+       |         ^
+xpath.c:12429:28: warning: comparison of different enumeration types ('xmlElementType' and 'xmlXPathTypeVal') [-Wenum-compare]
+ 12429 |                     } else if (cur->type == type) {
+       |                                ~~~~~~~~~ ^  ~~~~
+xpath.c:14296:9: warning: variable 'nb_nodes' set but not used [-Wunused-but-set-variable]
+ 14296 |     int nb_nodes = 0;
+       |         ^
+In file included from xpath.c:483:
+./trionan.c:194:1: warning: unused function 'trio_is_special_quantity' [-Wunused-function]
+  194 | trio_is_special_quantity
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+./trionan.c:218:1: warning: unused function 'trio_is_negative' [-Wunused-function]
+  218 | trio_is_negative
+      | ^~~~~~~~~~~~~~~~
+14 warnings generated.
+  CC       xpointer.lo
+xpointer.c:470:21: warning: comparison of different enumeration types ('xmlElementType' and 'xmlXPathObjectType') [-Wenum-compare]
+  470 |     if (start->type != XPATH_POINT)
+      |         ~~~~~~~~~~~ ^  ~~~~~~~~~~~
+1 warning generated.
+  CC       xinclude.lo
+  CC       nanohttp.lo
+  CC       nanoftp.lo
+  CC       catalog.lo
+catalog.c:444:3: warning: cast from 'void (*)(xmlCatalogEntryPtr)' (aka 'void (*)(struct _xmlCatalogEntry *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  444 |                 (xmlHashDeallocator) xmlFreeCatalogEntry);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+catalog.c:760:18: warning: cast from 'void (*)(xmlCatalogEntryPtr)' (aka 'void (*)(struct _xmlCatalogEntry *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  760 |                                (xmlHashDeallocator) xmlFreeCatalogEntry);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+catalog.c:801:3: warning: cast from 'void (*)(xmlCatalogEntryPtr, xmlCatalogPtr)' (aka 'void (*)(struct _xmlCatalogEntry *, struct _xmlCatalog *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  801 |                 (xmlHashScanner) xmlCatalogConvertEntry,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+catalog.c:2183:9: warning: variable 'count' set but not used [-Wunused-but-set-variable]
+ 2183 |     int count = 0;
+      |         ^
+catalog.c:2941:7: warning: cast from 'void (*)(xmlCatalogEntryPtr, FILE *)' (aka 'void (*)(struct _xmlCatalogEntry *, struct __sFILE *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2941 |                     (xmlHashScanner) xmlCatalogDumpEntry, out);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+catalog.c:3006:3: warning: cast from 'void (*)(xmlCatalogEntryPtr)' (aka 'void (*)(struct _xmlCatalogEntry *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3006 |                 (xmlHashDeallocator) xmlFreeCatalogEntry);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+catalog.c:3288:7: warning: cast from 'void (*)(xmlCatalogEntryPtr)' (aka 'void (*)(struct _xmlCatalogEntry *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3288 |                     (xmlHashDeallocator)xmlFreeCatalogHashEntryList);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7 warnings generated.
+  CC       globals.lo
+  CC       threads.lo
+threads.c:425:9: warning: comparison of function 'pthread_mutex_lock' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  425 |     if (pthread_mutex_lock != NULL)
+      |         ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:425:9: note: prefix with the address-of operator to silence this warning
+  425 |     if (pthread_mutex_lock != NULL)
+      |         ^
+      |         &
+threads.c:495:9: warning: comparison of function 'pthread_mutex_unlock' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  495 |     if (pthread_mutex_unlock != NULL)
+      |         ^~~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:495:9: note: prefix with the address-of operator to silence this warning
+  495 |     if (pthread_mutex_unlock != NULL)
+      |         ^
+      |         &
+threads.c:849:14: warning: comparison of function 'pthread_once' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  849 |         if ((pthread_once != NULL) &&
+      |              ^~~~~~~~~~~~    ~~~~
+threads.c:849:14: note: prefix with the address-of operator to silence this warning
+  849 |         if ((pthread_once != NULL) &&
+      |              ^
+      |              &
+threads.c:850:14: warning: comparison of function 'pthread_getspecific' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  850 |             (pthread_getspecific != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:850:14: note: prefix with the address-of operator to silence this warning
+  850 |             (pthread_getspecific != NULL) &&
+      |              ^
+      |              &
+threads.c:851:14: warning: comparison of function 'pthread_setspecific' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  851 |             (pthread_setspecific != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:851:14: note: prefix with the address-of operator to silence this warning
+  851 |             (pthread_setspecific != NULL) &&
+      |              ^
+      |              &
+threads.c:852:14: warning: comparison of function 'pthread_key_create' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  852 |             (pthread_key_create != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:852:14: note: prefix with the address-of operator to silence this warning
+  852 |             (pthread_key_create != NULL) &&
+      |              ^
+      |              &
+threads.c:853:14: warning: comparison of function 'pthread_key_delete' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  853 |             (pthread_key_delete != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:853:14: note: prefix with the address-of operator to silence this warning
+  853 |             (pthread_key_delete != NULL) &&
+      |              ^
+      |              &
+threads.c:854:14: warning: comparison of function 'pthread_mutex_init' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  854 |             (pthread_mutex_init != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:854:14: note: prefix with the address-of operator to silence this warning
+  854 |             (pthread_mutex_init != NULL) &&
+      |              ^
+      |              &
+threads.c:855:14: warning: comparison of function 'pthread_mutex_destroy' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  855 |             (pthread_mutex_destroy != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:855:14: note: prefix with the address-of operator to silence this warning
+  855 |             (pthread_mutex_destroy != NULL) &&
+      |              ^
+      |              &
+threads.c:856:14: warning: comparison of function 'pthread_mutex_lock' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  856 |             (pthread_mutex_lock != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:856:14: note: prefix with the address-of operator to silence this warning
+  856 |             (pthread_mutex_lock != NULL) &&
+      |              ^
+      |              &
+threads.c:857:14: warning: comparison of function 'pthread_mutex_unlock' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  857 |             (pthread_mutex_unlock != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:857:14: note: prefix with the address-of operator to silence this warning
+  857 |             (pthread_mutex_unlock != NULL) &&
+      |              ^
+      |              &
+threads.c:858:14: warning: comparison of function 'pthread_cond_init' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  858 |             (pthread_cond_init != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~    ~~~~
+threads.c:858:14: note: prefix with the address-of operator to silence this warning
+  858 |             (pthread_cond_init != NULL) &&
+      |              ^
+      |              &
+threads.c:859:14: warning: comparison of function 'pthread_cond_destroy' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  859 |             (pthread_cond_destroy != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:859:14: note: prefix with the address-of operator to silence this warning
+  859 |             (pthread_cond_destroy != NULL) &&
+      |              ^
+      |              &
+threads.c:860:14: warning: comparison of function 'pthread_cond_wait' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  860 |             (pthread_cond_wait != NULL) &&
+      |              ^~~~~~~~~~~~~~~~~    ~~~~
+threads.c:860:14: note: prefix with the address-of operator to silence this warning
+  860 |             (pthread_cond_wait != NULL) &&
+      |              ^
+      |              &
+threads.c:861:14: warning: comparison of function 'pthread_equal' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  861 |             (pthread_equal != NULL) &&
+      |              ^~~~~~~~~~~~~    ~~~~
+threads.c:861:14: note: prefix with the address-of operator to silence this warning
+  861 |             (pthread_equal != NULL) &&
+      |              ^
+      |              &
+threads.c:862:14: warning: comparison of function 'pthread_self' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  862 |             (pthread_self != NULL) &&
+      |              ^~~~~~~~~~~~    ~~~~
+threads.c:862:14: note: prefix with the address-of operator to silence this warning
+  862 |             (pthread_self != NULL) &&
+      |              ^
+      |              &
+threads.c:862:14: note: suffix with parentheses to turn this into a function call
+  862 |             (pthread_self != NULL) &&
+      |              ^
+      |                          ()
+threads.c:863:14: warning: comparison of function 'pthread_cond_signal' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  863 |             (pthread_cond_signal != NULL)) {
+      |              ^~~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:863:14: note: prefix with the address-of operator to silence this warning
+  863 |             (pthread_cond_signal != NULL)) {
+      |              ^
+      |              &
+threads.c:899:35: warning: comparison of function 'pthread_key_delete' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  899 |     if ((libxml_is_threaded)  && (pthread_key_delete != NULL))
+      |                                   ^~~~~~~~~~~~~~~~~~    ~~~~
+threads.c:899:35: note: prefix with the address-of operator to silence this warning
+  899 |     if ((libxml_is_threaded)  && (pthread_key_delete != NULL))
+      |                                   ^
+      |                                   &
+18 warnings generated.
+  CC       c14n.lo
+  CC       xmlstring.lo
+  CC       buf.lo
+  CC       xmlregexp.lo
+  CC       xmlschemas.lo
+xmlschemas.c:4163:7: warning: cast from 'void (*)(xmlSchemaBucketPtr)' (aka 'void (*)(struct _xmlSchemaBucket *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 4163 |                     (xmlHashDeallocator) xmlSchemaBucketFree);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmlschemas.c:4546:35: warning: cast from 'void (*)(xmlSchemaTypePtr, FILE *)' (aka 'void (*)(struct _xmlSchemaType *, struct __sFILE *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 4546 |     xmlHashScan(schema->typeDecl, (xmlHashScanner) xmlSchemaTypeDump,
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmlschemas.c:9922:6: warning: cast from 'void (*)(xmlSchemaSubstGroupPtr)' (aka 'void (*)(struct _xmlSchemaSubstGroup *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 9922 |             (xmlHashDeallocator) xmlSchemaSubstGroupFree);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmlschemas.c:21297:6: warning: cast from 'void (*)(xmlSchemaSubstGroupPtr)' (aka 'void (*)(struct _xmlSchemaSubstGroup *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 21297 |             (xmlHashDeallocator) xmlSchemaSubstGroupFree);
+       |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmlschemas.c:21757:9: warning: variable 'count' set but not used [-Wunused-but-set-variable]
+ 21757 |     int count = 0;
+       |         ^
+xmlschemas.c:22044:6: warning: cast from 'void (*)(xmlSchemaIDCPtr, xmlSchemaValidCtxtPtr)' (aka 'void (*)(struct _xmlSchemaIDC *, struct _xmlSchemaValidCtxt *)') to 'xmlHashScanner' (aka 'void (*)(void *, void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 22044 |             (xmlHashScanner) xmlSchemaAugmentIDC, vctxt);
+       |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 warnings generated.
+  CC       xmlschemastypes.lo
+xmlschemastypes.c:649:37: warning: cast from 'void (*)(xmlSchemaTypePtr)' (aka 'void (*)(struct _xmlSchemaType *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  649 |     xmlHashFree(xmlSchemaTypesBank, (xmlHashDeallocator) xmlSchemaFreeType);
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       xmlunicode.lo
+  CC       xmlreader.lo
+xmlreader.c:502:24: warning: cast from 'void (*)(xmlIDPtr)' (aka 'void (*)(struct _xmlID *)') to 'xmlHashDeallocator' (aka 'void (*)(void *, unsigned char *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+  502 |     xmlHashFree(table, (xmlHashDeallocator) xmlFreeID);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC       relaxng.lo
+  CC       dict.lo
+dict.c:999:30: warning: variable 'nbi' set but not used [-Wunused-but-set-variable]
+  999 |     unsigned long key, okey, nbi = 0;
+      |                              ^
+1 warning generated.
+  CC       SAX2.lo
+  CC       xmlwriter.lo
+  CC       legacy.lo
+  CC       chvalid.lo
+  CC       pattern.lo
+  CC       xmlsave.lo
+  CC       xmlmodule.lo
+  CC       schematron.lo
+  CC       xzlib.lo
+  CCLD     libxml2.la
+./libtool: line 11166: test: : integer expression expected
+./libtool: line 11166: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+  CC       testdso.lo
+  CCLD     testdso.la
+./libtool: line 11166: test: : integer expression expected
+./libtool: line 11166: test: : integer expression expected
+./libtool: line 11202: test: : integer expression expected
+  CC       xmllint.o
+xmllint.c:1655:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1655 |                 (xmlSchemaValidityErrorFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:1656:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 1656 |                 (xmlSchemaValidityWarningFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2307:6: warning: cast from 'void (*)(FILE *)' (aka 'void (*)(struct __sFILE *)') to 'xmlInputCloseCallback' (aka 'int (*)(void *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2307 |                                         (xmlInputCloseCallback) myClose, f,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2312:6: warning: cast from 'void (*)(FILE *)' (aka 'void (*)(struct __sFILE *)') to 'xmlInputCloseCallback' (aka 'int (*)(void *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2312 |                                         (xmlInputCloseCallback) myClose, f,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2765:22: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2765 |             cvp->error    = (xmlValidityErrorFunc) fprintf;
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2766:22: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2766 |             cvp->warning  = (xmlValidityWarningFunc) fprintf;
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2801:18: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2801 |         cvp->error    = (xmlValidityErrorFunc) fprintf;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2802:18: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2802 |         cvp->warning  = (xmlValidityWarningFunc) fprintf;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2865:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2865 |                 (xmlRelaxNGValidityErrorFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2866:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2866 |                 (xmlRelaxNGValidityWarningFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2893:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2893 |                 (xmlSchemaValidityErrorFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:2894:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 2894 |                 (xmlSchemaValidityWarningFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:3590:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3590 |                 (xmlRelaxNGValidityErrorFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:3591:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlRelaxNGValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3591 |                 (xmlRelaxNGValidityWarningFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:3616:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3616 |                 (xmlSchemaValidityErrorFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xmllint.c:3617:3: warning: cast from 'int (*)(FILE *restrict, const char *restrict, ...)' (aka 'int (*)(struct __sFILE *restrict, const char *restrict, ...)') to 'xmlSchemaValidityWarningFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-mismatch]
+ 3617 |                 (xmlSchemaValidityWarningFunc) fprintf,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+16 warnings generated.
+  CCLD     xmllint
+  CC       xmlcatalog.o
+  CCLD     xmlcatalog
+sed -e 's?\@XML_LIBDIR\@?-L/Users/jairoespinosa/Desktop/Projects/league-tooling/league-backend/vendor/bundle/ruby/2.6.0/gems/nokogiri-1.8.2/ports/aarch64-apple-darwin25/libxml2/2.9.7/lib?g' \
+	    -e 's?\@XML_INCLUDEDIR\@?-I/Users/jairoespinosa/Desktop/Projects/league-tooling/league-backend/vendor/bundle/ruby/2.6.0/gems/nokogiri-1.8.2/ports/aarch64-apple-darwin25/libxml2/2.9.7/include/libxml2?g' \
+	    -e 's?\@VERSION\@?2.9.7?g' \
+	    -e 's?\@XML_LIBS\@?-lxml2 -lz  -lpthread  -liconv  -lm ?g' \
+	       < ./xml2Conf.sh.in > xml2Conf.tmp \
+	&& mv xml2Conf.tmp xml2Conf.sh
+Making all in doc
+Making all in .
+make[3]: Nothing to be done for `all-am'.
+Making all in devhelp
+make[3]: Nothing to be done for `all'.
+Making all in examples
+make[3]: Nothing to be done for `all'.
+Making all in example
+make[2]: Nothing to be done for `all'.
+Making all in xstc
+make[2]: Nothing to be done for `all'.
