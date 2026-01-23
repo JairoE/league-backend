@@ -1,31 +1,36 @@
 class ChampionsController < ApplicationController
 
+  before_action :ensure_champions_loaded, only: [:index, :show]
 
-  URL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/data/en_US/champion.json"
-  IMAGEURL = "https://ddragon.leagueoflegends.com/cdn/13.24.1/img/champion/"
   def index
     @champs = Champion.all
-
-    if(@champs.size == 0)
-      url = URL
-      Rails.logger.info("ChampionsController#index champions_url=#{url}")
-      champs = JSON.parse(RestClient.get(url))["data"]
-      champs.each do |champ|
-        champ = champ[1]
-        name = champ["name"].gsub(/[ '.]/, "")
-        image = IMAGEURL + name + ".png"
-        Champion.create(champ_id: champ["id"], name: champ["name"], nickname: champ["title"], image_url: image)
-      end
-      @champs = Champion.all
-    end
 
     render json: @champs
   end
 
   def show
+    Rails.logger.info("ChampionsController#show lookup champ_id=#{params[:id]}")
     @champ = Champion.find_by(champ_id: params[:id])
 
     render json: @champ
+  end
+
+  private
+
+  def ensure_champions_loaded
+    return if Champion.exists?
+
+    client = DdragonClient.new
+    Rails.logger.info("ChampionsController#ensure_champions_loaded fetch_champions=true")
+    champs = client.champion_data
+    Rails.logger.info("ChampionsController#ensure_champions_loaded champions_count=#{champs.size}")
+    champs.each do |champ|
+      champ = champ[1]
+      image = client.image_url_for(champ["name"])
+      champ_key = champ["key"]
+      Rails.logger.info("ChampionsController#ensure_champions_loaded create_champion key=#{champ_key} name=#{champ["name"]}")
+      Champion.create(champ_id: champ_key, name: champ["name"], nickname: champ["title"], image_url: image)
+    end
   end
 
 end

@@ -11,9 +11,9 @@ https://github.com/JairoE/league-frontend
 
 ## Install
 
-1) `cd league-backend`
-2) `bundle install`
-3) `bin/rails db:create db:migrate`
+1. `cd league-backend`
+2. `bundle install`
+3. `bin/rails db:create db:migrate`
 
 ## Run
 
@@ -23,5 +23,10 @@ https://github.com/JairoE/league-frontend
 Server will be on `http://localhost:3001`.
 
 kill existing servers:
+
 - `lsof -wni tcp:3001`
 - `kill -9 <PID>`
+
+reset db:
+
+- arch -x86_64 bundle exec rails db:reset

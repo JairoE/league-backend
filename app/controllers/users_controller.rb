@@ -46,7 +46,7 @@ class UsersController < ApplicationController
       Rails.logger.info("UsersController#sign_in user_not_found riot_id=#{canonical_riot_id} email=#{params[:email]}")
       nil
     end
-    Rails.logger.info("UsersController#sign_in summoner_id=#{summoner_info['id']} puuid=#{account_info['puuid']}")
+    Rails.logger.info("UsersController#sign_in puuid=#{account_info['puuid']}")
 
     render json: @user
 
@@ -75,8 +75,7 @@ class UsersController < ApplicationController
   def fetch_rank
     user = User.find(params[:id])
     Rails.logger.info("UsersController#fetch_rank user_id=#{user.id} puuid=#{user.puuid}")
-    summoner_info = riot_client.fetch_summoner_by_puuid(user.puuid)
-    summonerInfo = riot_client.fetch_rank_by_summoner_id(summoner_info["id"])
+    summonerInfo = riot_client.fetch_rank_by_puuid(user.puuid)
 
     render json: summonerInfo
 

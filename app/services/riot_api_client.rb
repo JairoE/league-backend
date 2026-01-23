@@ -3,7 +3,7 @@ require "cgi"
 class RiotApiClient
   ACCOUNT_BY_RIOT_ID_URL = "https://americas.api.riotgames.com/riot/account/v1/accounts/by-riot-id/"
   SUMMONER_BY_PUUID_URL = "https://na1.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/"
-  RANK_BY_SUMMONER_URL = "https://na1.api.riotgames.com/lol/league/v4/entries/by-summoner/"
+  RANK_BY_PUUID_URL = "https://na1.api.riotgames.com/lol/league/v4/entries/by-puuid/"
   MATCH_IDS_BY_PUUID_URL = "https://americas.api.riotgames.com/lol/match/v5/matches/by-puuid/"
   MATCH_DETAIL_URL = "https://americas.api.riotgames.com/lol/match/v5/matches/"
 
@@ -25,9 +25,9 @@ class RiotApiClient
     get_json(url)
   end
 
-  def fetch_rank_by_summoner_id(summoner_id)
-    url = RANK_BY_SUMMONER_URL + CGI.escape(summoner_id.to_s)
-    Rails.logger.info("RiotApiClient.fetch_rank_by_summoner_id url=#{url}")
+  def fetch_rank_by_puuid(puuid)
+    url = RANK_BY_PUUID_URL + CGI.escape(puuid.to_s)
+    Rails.logger.info("RiotApiClient.fetch_rank_by_puuid url=#{url}")
     get_json(url)
   end
 
