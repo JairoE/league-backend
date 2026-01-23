@@ -7,6 +7,10 @@
 # Ignore bundler config.
 /.bundle
 
+# Ignore vendored gems and platform-specific build artifacts.
+/vendor/bundle/
+/vendor/bundle-*/
+
 # Ignore all logfiles and tempfiles.
 /log/*
 /tmp/*
